@@ -57,11 +57,10 @@ st.write("Recall:", round(recall_score(y_test, pred, zero_division=0), 3))
 st.write("F1:", round(f1_score(y_test, pred, zero_division=0), 3))
 
 st.subheader("🐻‍❄️Try Your Own Customer")
-currency = st.selectbox("Currency",["£","¢","$","¥"])
 price = st.number_input("Price", 5, 80, 10, step = 1, key = "price_v2" )
 delivery = st.slider("Delivery Days", 2, 10, 3)
 rating = st.slider("Rating", 1, 5, 2)
-previous = st.selectbox("Previous Returns", [0, 1])
+previous = st.slider("Previous Returns", 0, 1,0)
 
 if st.button("Predict"):
     result = model.predict([[price, delivery, rating, previous]])[0]
