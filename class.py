@@ -69,4 +69,4 @@ if st.button("Predict"):
     else:
         st.success("💡Customer Will Keep It")
 
-st.caption("⚠️ Stay within the ranges below. This model was trained on Price 0–60, Delivery 1–8 days, Rating 1–5, and Previous Returns 0–1. Values outside these ranges are extrapolation and predictions may be unreliable.")
+st.caption("⚠️ Warning: This model was trained on only 50 sample customers. Stay within Price 5-80, Delivery 2-10 days, Rating 1-5, and Previous Returns 0-1. Values outside these ranges are extrapolation, and predictions may be unreliable. This is a learning project, not a real business decision tool.")
