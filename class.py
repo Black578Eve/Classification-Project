@@ -35,7 +35,7 @@ st.write("F1:", round(f1_score(y_test, pred, zero_division=0), 3))
 
 st.subheader("🐻‍❄️Try Your Own Customer")
 currency = st.selectbox("Currency",["£","¢","$","¥"])
-price = st.number_input("Price", 0, 200, 10)
+price = st.number_input("Price", 0, 300, 10)
 delivery = st.slider("Delivery Days", 1, 14, 7)
 rating = st.slider("Product Rating", 1, 5, 2)
 previous = st.slider("Previous Returns", 0, 100, 3)
