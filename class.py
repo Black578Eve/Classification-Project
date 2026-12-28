@@ -46,3 +46,5 @@ if st.button("Predict"):
         st.error("♨️High Return Risk")
     else:
         st.success("💡Customer Will Keep It")
+
+st.caption("⚠️ Stay within the ranges below. This model was trained on Price 0–100, Delivery 1–14 days, Rating 1–5, and Previous Returns 0–100. Values outside these ranges are extrapolation and predictions may be unreliable.")
