@@ -8,11 +8,35 @@ st.title("🫆Can AI Predict a Product Return?")
 st.info("Classification Project: Will customer return this product?")
 
 df = pd.DataFrame({
-    "Price_k": [5, 8, 45, 60, 12, 50, 7, 55, 10, 48, 6, 65, 15, 42, 9, 58, 11, 52, 14, 70],
-    "Delivery_Days": [2, 3, 7, 8, 2, 6, 1, 9, 3, 7, 2, 8, 4, 6, 2, 7, 3, 8, 4, 9],
-    "Rating": [5, 4, 2, 1, 5, 2, 5, 1, 4, 2, 5, 1, 4, 3, 5, 2, 4, 1, 4, 1],
-    "Previous_Returns": [0, 0, 3, 4, 0, 2, 0, 5, 1, 3, 0, 4, 1, 2, 0, 3, 0, 4, 1, 5],
-    "Returned": [0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+    'Price':    [5, 8, 45, 60, 12, 50, 7, 55, 10, 40, 65, 15, 48, 9, 70, 20, 42, 6, 58, 11,
+        14, 52, 68, 18, 38, 72, 13, 44, 62, 16,
+                 75, 22, 46, 8, 57, 25, 66, 12, 49, 19,
+                 54, 7, 63, 28, 41, 80, 10, 51, 35, 17],
+
+    'Delivery': [2, 3, 7, 8, 2, 6, 2, 7, 3, 5,
+                 8, 3, 6, 2, 9, 4, 6, 2, 7, 3,
+                 3, 7, 8, 3, 5, 9, 2, 6, 8, 3,
+                 9, 4, 6, 2, 7, 4, 8, 2, 6, 3,
+                 7, 2, 8, 4, 5, 10, 3, 6, 5, 3],
+
+    'Rating':   [5, 4, 2, 1, 5, 2, 5, 2, 4, 3,
+                 1, 4, 2, 5, 1, 4, 2, 5, 1, 4,
+                 4, 2, 1, 4, 3, 1, 5, 2, 1, 4,
+                 1, 3, 2, 5, 2, 3, 1, 5, 2, 4,
+                 2, 5, 1, 3, 3, 1, 4, 2, 3, 4],
+
+    'Previous': [0, 1, 0, 0, 1, 0, 0, 1, 0, 0,
+                 1, 0, 0, 0, 1, 0, 0, 0, 1, 0,
+                 0, 1, 1, 0, 0, 1, 0, 0, 1, 0,
+                 1, 0, 1, 0, 0, 0, 1, 0, 1, 0,
+                 0, 0, 1, 0, 0, 1, 0, 1, 0, 0],
+
+    'Returned': [0, 0, 1, 1, 0, 1, 0, 1, 0, 1,
+                 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+                 0, 1, 1, 0, 0, 1, 0, 1, 1, 0,
+                 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
+                 1, 0, 1, 0, 1, 1, 0, 1, 0, 0]
+}
 })
 
 X = df.drop("Returned", axis=1)
@@ -35,10 +59,10 @@ st.write("F1:", round(f1_score(y_test, pred, zero_division=0), 3))
 
 st.subheader("🐻‍❄️Try Your Own Customer")
 currency = st.selectbox("Currency",["£","¢","$","¥"])
-price = st.number_input("Price", 0, 800, 10)
-delivery = st.slider("Delivery Days", 1, 14, 7)
-rating = st.slider("Product Rating", 1, 5, 2)
-previous = st.slider("Previous Returns", 0, 100, 3)
+price = st.number_input("Price", 25, 72, 10)
+delivery = st.slider("Delivery Days", 2, 10, 3)
+rating = st.slider("Rating", 1, 5, 2)
+previous = st.selectbox("Previous Returns", [0, 1])
 
 if st.button("Predict"):
     result = model.predict([[price, delivery, rating, previous]])[0]
@@ -47,4 +71,4 @@ if st.button("Predict"):
     else:
         st.success("💡Customer Will Keep It")
 
-st.caption("⚠️ Stay within the ranges below. This model was trained on Price 0–800, Delivery 1–14 days, Rating 1–5, and Previous Returns 0–100. Values outside these ranges are extrapolation and predictions may be unreliable.")
+st.caption("⚠️ Stay within the ranges below. This model was trained on Price 0–60, Delivery 1–8 days, Rating 1–5, and Previous Returns 0–1. Values outside these ranges are extrapolation and predictions may be unreliable.")
