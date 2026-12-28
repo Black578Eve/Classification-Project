@@ -63,7 +63,12 @@ rating = st.slider("Rating", 1, 5, 2)
 previous = st.slider("Previous Returns", 0, 1,0)
 
 if st.button("Predict"):
+    proba = model.predict_proba([[price, delivery, rating, previous]])[0][1]
     result = model.predict([[price, delivery, rating, previous]])[0]
+
+    st.write(f"Return probability: {proba:.1%}")
+    st.progress(float(proba))
+
     if result == 1:
         st.error("♨️High Return Risk")
     else:
